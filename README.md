@@ -3,8 +3,6 @@
 
 [Run live demo](https://sempfgurkexp.github.io/Teamboard/)
 
-[Download latest release](https://github.com/SempfgurkeXP/Teamboard/releases/latest)
-
 #### Setup:
 - VSC, Node.js, React, Vite, Vitest
 - Start: npm install -> npm run dev
