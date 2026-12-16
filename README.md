@@ -7,7 +7,8 @@ Download latest zip: https://github.com/SempfgurkeXP/Teamboard/releases/tag/v1.0
 - VSC, Node.js, React, Vite, Vitest
 - Start: npx vite teamboard
 - Testen: npm run test
-- Build: npx vite build
+- Make Build: npx vite build
+- Run build (4173): npm run preview
 
 #### Features
 - Neue Task erstellen
