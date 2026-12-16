@@ -3,7 +3,7 @@ import { TasksContext, TasksDispatchContext, InputContext } from "./context"
 import { Board, CreateTask, Search, Sync } from "./components"
 import { sort } from "./helpers"
 
-let searchTitle
+console.log("\x1b[1;3m%s\x1b[0m", `Teamboard Version: ${__APP_VERSION__}`)
 
 function App() {
   const [error, setError] = useState("")
@@ -14,6 +14,7 @@ function App() {
   const overrideDefaultInput = useContext(InputContext)
   const { save, command } = useContext(TasksDispatchContext)
   const taskList = useContext(TasksContext)
+  let searchTitle
 
   //ReRender - Gefilterte tasks
   const tasks = useMemo(() => {

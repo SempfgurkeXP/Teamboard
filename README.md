@@ -36,7 +36,7 @@
 	- Board
 		- Column
 			- TaskCard
-- Die Tasks werden als JSON array auf dem Client im RAM gespeichert. Beim ersten Laden zieht sich der Client Daten vom Fake-Server, welcher eine DB im Localstorage simuliert
+- Die Tasks werden als JSON array auf dem Client im RAM gespeichert. Beim ersten Laden zieht sich der Client Daten vom Fake-Server, welcher eine DB im Localstorage simuliert (inkludiert "task_" und "newID")
 - Bei einer Änderung wartet der Client, bis die Änderung vom Server bestätigt wurde, bevor er sie lokal umsetzt. Bei editTask wird lokal ein optimistisches Update ausgeführt, welches bei negativer Serverantwort zurückgesetzt wird
 - Alle Änderungen werden per useTaskQuery verarbeitet, welches die lokalen Änderungen per dispatch auslöst, und die DB-Änderungen über die Mock-API 
 - Im Backend werden Daten Validated, bevor sie auf den Server geschrieben werden. Input sanitization ist nicht implementiert. Wenn eine Anfrage vom Server noch nicht beantwortet wurde, und er eine identische erhält, wird die erste ignoriert (abortController)
@@ -50,7 +50,5 @@
 	- Generell Position der Tasks ginge intuitiver als strikte Sortierung nach modifiedAt
 - Assignee-Suche ist nicht Case Sensitive
 	- Noch nicht fixed weil potentiell sort() Umbau erforderlich; Assignees dann intern komplett lower case speichern?
-- Theme wird nicht über die session hinaus gespeichert
-	- Wäre einfach zu implementieren über Cookies oder LocalStorage
 
 <img width="577" height="748" alt="Teamboard" src="https://github.com/user-attachments/assets/d75a5592-e8c5-4cbb-8b77-cb39a6ad0ee0" />

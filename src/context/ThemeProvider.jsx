@@ -23,7 +23,12 @@ const themes = {
 }
 
 function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState("dark")
+  let initialTheme = localStorage.getItem("theme")
+  if (!initialTheme) {
+    initialTheme = "dark"
+  }
+
+  const [theme, setTheme] = useState(initialTheme)
 
   function toggleTheme() {
     theme == "dark" ? setTheme("light") : setTheme("dark")
@@ -31,6 +36,7 @@ function ThemeProvider({ children }) {
 
   useEffect(() => {
     console.log("Updated theme: " + theme)
+    localStorage.setItem("theme", theme)
     Object.entries(themes[theme]).forEach(([property, value]) => {
       document.documentElement.style.setProperty(property, value)
     })
