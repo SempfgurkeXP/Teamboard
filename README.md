@@ -1,6 +1,4 @@
 # Teamboard
-Übungsprojekt, erlaubt es mehrere Tasks zu erstellen mit verschiedenen Titeln, Beschreibungen, und diese an Personen zuzuweisen.
-
 [Run live demo](https://sempfgurkexp.github.io/Teamboard/)
 
 #### Setup:
@@ -54,3 +52,5 @@
 	- Noch nicht fixed weil potentiell sort() Umbau erforderlich; Assignees dann intern komplett lower case speichern?
 - Theme wird nicht über die session hinaus gespeichert
 	- Wäre einfach zu implementieren über Cookies oder LocalStorage
+
+<img width="577" height="748" alt="Teamboard" src="https://github.com/user-attachments/assets/d75a5592-e8c5-4cbb-8b77-cb39a6ad0ee0" />
