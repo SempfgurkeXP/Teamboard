@@ -12,6 +12,7 @@ export default defineConfig({
       },
     },
   },
+  base: "/Teamboard/",
   test: {
     include: ["tests/**/*.{test,spec}.{js,jsx,ts,tsx}"],
   },
