@@ -5,7 +5,7 @@
 - VSC, Node.js, React, Vite, Vitest
 - Start: npx vite teamboard
 - Testen: npm run test
-- Builden: 
+
 #### Features
 - Neue Task erstellen
 - Existierende Task verschieben, umbenennen, löschen
