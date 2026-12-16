@@ -1,6 +1,8 @@
 # Teamboard
 Übungsprojekt, erlaubt es mehrere Tasks zu erstellen mit verschiedenen Titeln, Beschreibungen, und diese an Personen zuzuweisen.
 
+Download latest zip: https://github.com/SempfgurkeXP/Teamboard/releases/tag/v1.0.0
+
 #### Setup:
 - VSC, Node.js, React, Vite, Vitest
 - Start: npx vite teamboard
