@@ -4,11 +4,15 @@
 [Run live demo](https://sempfgurkexp.github.io/Teamboard/)
 
 #### Setup:
-- VSC, Node.js, React, Vite, Vitest
-- Start: npm install -> npm run dev
-- Testen: npm run test
-- Make Build: npx vite build
-- Run build (4173): npm run preview
+- Installiere VSC and Node.js, dann Teamboard-Setup:
+  	1. Zip runterladen und entpacken (nicht auf Netzlaufwerke)
+  	2. Root Ordner (wo auch die README liegt) in VSC öffnen
+  	3. npm install (installiert die benötigten node_modules)
+- Start (5173): npm run dev
+- Tests starten: npx vitest run
+- Tests starten (watcher): npm run test
+- Builden: npx vite build
+- Build starten (4173): npm run preview
 
 #### Features
 - Neue Task erstellen
