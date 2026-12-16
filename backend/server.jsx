@@ -85,8 +85,12 @@ export function pushAPI(action, ...params) {
           }
           const id = JSON.parse(localStorage.getItem("newID"))
           if (!id) {
-            reject(new Error("◬ Server forgot the ID, please try again!"))
-            localStorage.setItem("newID", 1)
+            reject(new Error("◬ Server forgot the ID!"))
+            let idArray = []
+            Object.keys(localStorage).forEach((key) => {
+              idArray = [key.slice(5), ...idArray]
+            })
+            localStorage.setItem("newID", Math.max(...idArray) + 1)
             break
           }
           const timeStamp = new Date().toISOString()
@@ -241,6 +245,14 @@ export async function fetchAPI(action, ...params) {
             reject(new Error(`◬ Invalid amount of parameters: ${params.length}`))
             return false
           }
+
+          //Calculate newID
+          let idArray = []
+          Object.keys(localStorage).forEach((key) => {
+            idArray = [key.slice(5), ...idArray]
+          })
+          localStorage.setItem("newID", Math.max(...idArray) + 1)
+
           const data = Object.keys(localStorage)
             .filter((key) => key.includes("task_"))
             .map((key) => ({
