@@ -251,7 +251,11 @@ export async function fetchAPI(action, ...params) {
           Object.keys(localStorage).forEach((key) => {
             idArray = [key.slice(5), ...idArray]
           })
-          localStorage.setItem("newID", Math.max(...idArray) + 1)
+          let newID = Math.max(...idArray) + 1
+          if (newID == -Infinity) {
+            newID = 1
+          }
+          localStorage.setItem("newID", newID)
 
           const data = Object.keys(localStorage)
             .filter((key) => key.includes("task_"))
