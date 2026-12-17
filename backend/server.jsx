@@ -13,6 +13,14 @@ const statuses = ["todo", "doing", "done"]
 
 const controllers = new Map()
 
+function calculateNewID() {
+  let idArray = []
+  Object.keys(localStorage).forEach((key) => {
+    idArray = [key.slice(5), ...idArray]
+  })
+  localStorage.setItem("newID", Math.max(0, ...idArray) + 1)
+}
+
 export function pushAPI(action, ...params) {
   const randomFail = Math.floor(Math.random() * fail) + 1
 
@@ -46,14 +54,13 @@ export function pushAPI(action, ...params) {
       switch (action) {
         case "reset": {
           const [newTaskList, resetID] = params
-          const newID = localStorage.getItem("newID")
           Object.keys(localStorage).forEach((key) => {
-            localStorage.removeItem(key)
+            key.includes("task_") && localStorage.removeItem(key)
           })
           newTaskList.forEach((task) => {
             localStorage.setItem(`task_${task.id}`, JSON.stringify(task))
           })
-          resetID ? localStorage.setItem("newID", newTaskList.length + 1) : localStorage.setItem("newID", newID)
+          resetID && calculateNewID()
           resolve(true)
           break
         }
@@ -82,11 +89,7 @@ export function pushAPI(action, ...params) {
           const id = JSON.parse(localStorage.getItem("newID"))
           if (!id) {
             reject(new Error("◬ Server forgot the ID!"))
-            let idArray = []
-            Object.keys(localStorage).forEach((key) => {
-              idArray = [key.slice(5), ...idArray]
-            })
-            localStorage.setItem("newID", Math.max(...idArray) + 1)
+            calculateNewID()
             break
           }
           const timeStamp = new Date().toISOString()
@@ -241,18 +244,7 @@ export async function fetchAPI(action, ...params) {
             reject(new Error(`◬ Invalid amount of parameters: ${params.length}`))
             return false
           }
-
-          //Calculate newID
-          let idArray = []
-          Object.keys(localStorage).forEach((key) => {
-            idArray = [key.slice(5), ...idArray]
-          })
-          let newID = Math.max(...idArray) + 1
-          if (newID == -Infinity) {
-            newID = 1
-          }
-          localStorage.setItem("newID", newID)
-
+          calculateNewID()
           const data = Object.keys(localStorage)
             .filter((key) => key.includes("task_"))
             .map((key) => ({

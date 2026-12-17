@@ -105,13 +105,12 @@ function useTaskQuery(dispatch) {
         }
         setError(`Filling to ${amount} tasks`)
         try {
-          const [fetchedID, timeStamp] = await Promise.all([fetchAPI("newID"), fetchAPI("timeStamp")])
-          let newID = fetchedID
+          let [newID, timeStamp] = await Promise.all([fetchAPI("newID"), fetchAPI("timeStamp")])
           let newTaskList = taskList
           for (let i = amountTaskList; i < amount; i++) {
             const newTask = {
               id: newID,
-              title: i + "_" + gen("garbage", 1),
+              title: newID + "_" + gen("garbage", 1),
               description: gen("garbage", 400),
               status: statuses[Math.floor(Math.random() * statuses.length)],
               priority: priorities[Math.floor(Math.random() * priorities.length)],
@@ -124,6 +123,7 @@ function useTaskQuery(dispatch) {
             newID++
             newTaskList = [...newTaskList, newTask]
           }
+          console.log(newTaskList)
           pushAPI("reset", newTaskList)
           await load("all")
           result = true
@@ -141,7 +141,7 @@ function useTaskQuery(dispatch) {
 
       //clear - Reinigt eine Kopie der lokalen taskList und lädt sie auf den Server, lädt anschließend das board neu
       case "clear": {
-        setError("Clearing spam-tasks")
+        setError("Clearing tasks")
         try {
           const [taskList] = params
           const clearedList = taskList.filter((task) => !["spam", "fill"].includes(task.type))
