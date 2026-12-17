@@ -41,14 +41,10 @@ export function pushAPI(action, ...params) {
         return false
       }
 
-      // --------------------------------------------- PUSH / COMMANDS ---------------------------------------------
+      // --------------------------------------------- COMMANDS ---------------------------------------------
 
       switch (action) {
         case "reset": {
-          if (params.length != 2) {
-            reject(new Error(`◬ Invalid amount of parameters: ${params.length}`))
-            return false
-          }
           const [newTaskList, resetID] = params
           const newID = localStorage.getItem("newID")
           Object.keys(localStorage).forEach((key) => {

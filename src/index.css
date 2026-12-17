@@ -29,7 +29,7 @@
 .dropdown {
   background-color: var(--bg-4);
   border: 2px solid;
-  border-color: #c7b04b;
+  border-color: var(--yellow);
   border-radius: 16px;
   display: block;
   min-height: 12px;
@@ -56,7 +56,7 @@
     border-color: #48a540;
   }
   &.medium {
-    border-color: #c7b04b;
+    border-color: var(--yellow);
   }
   &.high {
     border-color: #c74b4b;
@@ -98,7 +98,7 @@ input {
 }
 
 .load {
-  background: linear-gradient(to right, #c7b04b var(--progress1), var(--bg-1) var(--progress2));
+  background: linear-gradient(to right, var(--yellow) var(--progress1), var(--bg-1) var(--progress2));
   border: 3px solid;
   border-color: #5265d4;
   border-radius: 20px;

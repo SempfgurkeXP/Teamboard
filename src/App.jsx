@@ -84,10 +84,14 @@ function App() {
       } else if (title == "spam" && !desc && !assignee) {
         ;(await command("spam", setError)) && clear(true)
 
+        //command: fill - similar to spam but fills total amount of tasks to desired amount
+      } else if (title == "fill" && !desc && assignee) {
+        ;(await command("fill", setError, assignee, taskList)) && clear(true)
+
         //command: clear - Delete all tasks that were created by "spam" and not edited
       } else if (title == "clear" && !desc && !assignee) {
         const clearedTasks = await command("clear", setError, taskList)
-        clearedTasks && clear(true, `(cleared ${clearedTasks} spam-tasks)`)
+        clearedTasks && clear(true, `(cleared ${clearedTasks} tasks)`)
 
         // --------------------------------------------- TASK STATES ---------------------------------------------
 
@@ -162,6 +166,7 @@ function App() {
       window.addEventListener("keyup", triggerUp)
     }
   }, [])
+
   return (
     <div>
       <CreateTask newTask={newTask} error={error} keyInput={keyInput} />

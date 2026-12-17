@@ -1,7 +1,7 @@
 # Teamboard
 [Run live demo](https://sempfgurkexp.github.io/Teamboard/)
 
-#### Setup:
+### Setup:
 - Installiere VSC and Node.js, dann Teamboard-Setup:
   	1. Zip runterladen und entpacken (nicht auf Netzlaufwerke)
   	2. Root Ordner (wo auch die README liegt) in VSC öffnen
@@ -12,7 +12,7 @@
 - Builden: npx vite build
 - Build starten (4173): npm run preview
 
-#### Features
+### Features
 - Neue Task erstellen
 - Existierende Task verschieben, umbenennen, löschen
 - Suche nach Titel und zugewiesener Person
@@ -21,13 +21,15 @@
 - ESC cleart die Suche
 	- Wenn ein titleEdit aktiv ist, cleart ESC stattdessen Diesen
 - N fokussiert das Titelfeld aus "Create new Task"
-- **Commands:** Müssen in das "Create Task"-Titelfeld eingegeben werden, und die anderen Felder müssen leer sein (außer bei log):
+- **Commands:** Müssen in das "Create Task"-Titelfeld eingegeben werden:
 	- "log": Loggt, was bei "Person" eingegeben wurde (z.B. Variablen)
 	- "reload": Lädt Taskboard erneut vom Server
 	- "reset": Resettet das Board auf die 8 default Tasks
 	- "spam": Erstellt 500 neue Tasks
-	- "clear": Löscht alle spam-Tasks, die nicht verändert wurden
-#### Struktur
+	- "fill": Erstellt neue Tasks, sodass insgesamt so viele exisiteren, wie in "Person"angegeben
+	- "clear": Löscht alle spam- und fill-Tasks, die nicht verändert wurden
+
+### Struktur
 - Components:
 	- CreateTask
 	- Search
@@ -42,9 +44,10 @@
 - Im Backend werden Daten Validated, bevor sie auf den Server geschrieben werden. Input sanitization ist nicht implementiert. Wenn eine Anfrage vom Server noch nicht beantwortet wurde, und er eine identische erhält, wird die erste ignoriert (abortController)
 - Die Vitests testen ein paar grundlegende Funktionen der helper
 - Die Konsole loggt so ziemlich jede Aktion
-- Commands sind nur zum testen vorgesehen, und wären im public Build nicht existent
+- Commands sind nur zum testen vorgesehen, und wären im public Build nicht existent, daher kein serverseitiges Errorhandling / Validierung
 - Design (bzw. css) wurde bis aufs wichtigste vernachlässigt.
-#### Known Issues
+
+### Known Issues
 - Eine Task dessen edit failed, ist nach dem local rollback an einer anderen Position (unten)
 	- Noch nicht fixed weil potentiell größerer Umbau erforderlich
 	- Generell Position der Tasks ginge intuitiver als strikte Sortierung nach modifiedAt

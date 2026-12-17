@@ -10,6 +10,7 @@ const themes = {
     "--hl-1": "#2d3877",
     "--txt-1": "#ffffff",
     "--txt-2": "#eeeeee",
+    "--yellow": "#c7b04b",
   },
   light: {
     "--bg-1": "#cccccc",
@@ -19,6 +20,7 @@ const themes = {
     "--hl-1": "#d4defa",
     "--txt-1": "#111111",
     "--txt-2": "#000000",
+    "--yellow": "#e7b900",
   },
 }
 

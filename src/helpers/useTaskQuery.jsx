@@ -1,7 +1,7 @@
 //All task changes are handled here
 
 import { useEffect, useRef, useState } from "react"
-import { defaultTaskList, gen } from "../helpers"
+import { check, defaultTaskList, gen } from "../helpers"
 import { fetchAPI, pushAPI } from "../../backend/server"
 
 let retryAction
@@ -38,6 +38,8 @@ function useTaskQuery(dispatch) {
   //--------------------------------------------- COMMANDS ---------------------------------------------
 
   async function command(action, setError, ...params) {
+    const statuses = ["todo", "doing", "done"]
+    const priorities = ["low", "medium", "high"]
     let result
 
     //reset
@@ -60,12 +62,10 @@ function useTaskQuery(dispatch) {
         break
       }
 
-      //spam - Pusht 500 tasks auf server, lädt anschließend das board neu
+      //spam - Pusht 500 tasks einzeln auf server, lädt anschließend das board neu
       case "spam": {
         setError("Executing Spam")
         try {
-          const statuses = ["todo", "doing", "done"]
-          const priorities = ["low", "medium", "high"]
           for (let i = 0; i < 500; i++) {
             const title = i + "_" + gen("garbage", 1)
             const desc = gen("garbage", 400)
@@ -87,12 +87,64 @@ function useTaskQuery(dispatch) {
         break
       }
 
+      //fill - Generiert X tasks und pusht alle gemeinsam auf server, lädt anschließend das board neu
+      case "fill": {
+        const [amount, taskList] = params
+        const amountTaskList = taskList.length
+        if (!check("isNumber", amount)) {
+          setError("No valid number!")
+          break
+        }
+        if (amount > 1000) {
+          setError("Not more than 1000 allowed!")
+          break
+        }
+        if (amount <= amountTaskList) {
+          setError("More tasks already exist!")
+          break
+        }
+        setError(`Filling to ${amount} tasks`)
+        try {
+          const [fetchedID, timeStamp] = await Promise.all([fetchAPI("newID"), fetchAPI("timeStamp")])
+          let newID = fetchedID
+          let newTaskList = taskList
+          for (let i = amountTaskList; i < amount; i++) {
+            const newTask = {
+              id: newID,
+              title: i + "_" + gen("garbage", 1),
+              description: gen("garbage", 400),
+              status: statuses[Math.floor(Math.random() * statuses.length)],
+              priority: priorities[Math.floor(Math.random() * priorities.length)],
+              assignee: `\uffff FILL`,
+              type: "fill",
+              synced: true,
+              createdAt: timeStamp,
+              modifiedAt: timeStamp,
+            }
+            newID++
+            newTaskList = [...newTaskList, newTask]
+          }
+          pushAPI("reset", newTaskList)
+          await load("all")
+          result = true
+        } catch (err) {
+          if (err.name == "AbortError") {
+            console.log("Aborting previous identical request")
+          } else {
+            setError("Failed to fill!")
+            console.log(err)
+            result = false
+          }
+        }
+        break
+      }
+
       //clear - Reinigt eine Kopie der lokalen taskList und lädt sie auf den Server, lädt anschließend das board neu
       case "clear": {
         setError("Clearing spam-tasks")
         try {
           const [taskList] = params
-          const clearedList = taskList.filter((task) => task.type != "spam")
+          const clearedList = taskList.filter((task) => !["spam", "fill"].includes(task.type))
           pushAPI("reset", clearedList, false)
           await load("all")
           const clearedTasks = taskList.length - clearedList.length
