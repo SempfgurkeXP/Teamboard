@@ -36,14 +36,15 @@ const Board = memo(function Board({ tasks, deleteTask, editTask, loading }) {
         <h1>
           <u>Offen</u>
         </h1>
+        {loading == "initialLoad" ?
+          <p>Loading...</p>
+        : <p>Amount: {amountTodo} </p>}
         <Column
           tasks={tasksTodo}
           deleteTask={deleteTask}
           editTask={editTask}
           showDetails={showDetails}
           setShowDetails={setShowDetails}
-          loading={loading}
-          amount={amountTodo}
           overrideDefaultInput={overrideDefaultInput}
         />
       </div>
@@ -51,14 +52,15 @@ const Board = memo(function Board({ tasks, deleteTask, editTask, loading }) {
         <h1>
           <u>In&nbsp;Arbeit</u> {/*&nbsp; ist ein linebreak-immunes Leerzeichen*/}
         </h1>
+        {loading == "initialLoad" ?
+          <p>Loading...</p>
+        : <p>Amount: {amountDoing} </p>}
         <Column
           tasks={tasksDoing}
           deleteTask={deleteTask}
           editTask={editTask}
           showDetails={showDetails}
           setShowDetails={setShowDetails}
-          loading={loading}
-          amount={amountDoing}
           overrideDefaultInput={overrideDefaultInput}
         />
       </div>
@@ -66,14 +68,15 @@ const Board = memo(function Board({ tasks, deleteTask, editTask, loading }) {
         <h1>
           <u>Erledigt</u>
         </h1>
+        {loading == "initialLoad" ?
+          <p>Loading...</p>
+        : <p>Amount: {amountDone + " / " + (amountTodo + amountDoing + amountDone)} </p>}
         <Column
           tasks={tasksDone}
           deleteTask={deleteTask}
           editTask={editTask}
           showDetails={showDetails}
           setShowDetails={setShowDetails}
-          loading={loading}
-          amount={amountDone + " / " + (amountTodo + amountDoing + amountDone)}
           overrideDefaultInput={overrideDefaultInput}
         />
       </div>

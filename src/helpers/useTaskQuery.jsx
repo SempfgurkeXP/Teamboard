@@ -114,7 +114,7 @@ function useTaskQuery(dispatch) {
               description: gen("garbage", 400),
               status: statuses[Math.floor(Math.random() * statuses.length)],
               priority: priorities[Math.floor(Math.random() * priorities.length)],
-              assignee: `\uffff FILL`,
+              assignee: `\uffff FILL ${Math.floor(Math.random() * 5)}`,
               type: "fill",
               synced: true,
               createdAt: timeStamp,
@@ -123,7 +123,6 @@ function useTaskQuery(dispatch) {
             newID++
             newTaskList = [...newTaskList, newTask]
           }
-          console.log(newTaskList)
           pushAPI("reset", newTaskList)
           await load("all")
           result = true

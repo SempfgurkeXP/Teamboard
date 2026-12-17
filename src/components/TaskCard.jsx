@@ -1,6 +1,5 @@
-import { memo, useContext, useEffect, useRef, useState } from "react"
-import { TasksDispatchContext } from "../context"
-import { format } from "../helpers"
+import { memo, useEffect, useRef, useState } from "react"
+import { format, useTaskQuery } from "../helpers"
 
 const TaskCard = memo(function TaskCard({
   task,
@@ -15,7 +14,7 @@ const TaskCard = memo(function TaskCard({
   const [detailDesc, setDetailDesc] = useState(false)
   const detailDescValue = useRef(task.description)
   const editTitleValue = useRef(task.title)
-  const { load } = useContext(TasksDispatchContext)
+  const { load } = useTaskQuery()
   const [showTitleEdit, setShowTitleEdit] = useState(false)
   const style = "entry " + task.priority
   const { synced, status } = task

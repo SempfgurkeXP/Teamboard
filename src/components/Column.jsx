@@ -1,21 +1,9 @@
 import { memo } from "react"
 import { TaskCard } from "../components"
 
-const Column = memo(function Column({
-  tasks,
-  deleteTask,
-  editTask,
-  showDetails,
-  setShowDetails,
-  loading,
-  amount,
-  overrideDefaultInput,
-}) {
+const Column = memo(function Column({ tasks, deleteTask, editTask, showDetails, setShowDetails, overrideDefaultInput }) {
   return (
     <div>
-      {loading == "initialLoad" ?
-        <p>Loading...</p>
-      : <p>Amount: {amount} </p>}
       {tasks.map((task) => (
         <TaskCard
           task={task}

@@ -1,9 +1,7 @@
-import { memo, useContext, useEffect } from "react"
-import { TasksDispatchContext } from "../context"
+import { memo, useEffect } from "react"
 import { useTaskQuery } from "../helpers"
 
-const Sync = memo(function Sync({ setLoading }) {
-  const { dispatch } = useContext(TasksDispatchContext)
+const Sync = memo(function Sync({ dispatch, setLoading }) {
   const { status, load, progress1, progress2 } = useTaskQuery(dispatch)
 
   //initial load

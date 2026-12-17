@@ -16,7 +16,8 @@ const controllers = new Map()
 function calculateNewID() {
   let idArray = []
   Object.keys(localStorage).forEach((key) => {
-    idArray = [key.slice(5), ...idArray]
+    const id = key.slice(5)
+    idArray = !isNaN(id) ? [id, ...idArray] : idArray
   })
   localStorage.setItem("newID", Math.max(0, ...idArray) + 1)
 }

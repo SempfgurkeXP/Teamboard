@@ -1,7 +1,7 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from "react"
-import { TasksContext, TasksDispatchContext, InputContext } from "./context"
+import { useCallback, useContext, useEffect, useMemo, useReducer, useState } from "react"
+import { InputContext } from "./context"
 import { Board, CreateTask, Search, Sync } from "./components"
-import { sort } from "./helpers"
+import { reducer, sort, useTaskQuery } from "./helpers"
 
 console.log("\x1b[1;3m%s\x1b[0m", `Teamboard Version: ${__APP_VERSION__}`)
 
@@ -11,9 +11,9 @@ function App() {
   const [loading, setLoading] = useState("initialLoad")
   const [keyInput, setKeyInput] = useState("")
   const [resetKeySync, setResetKeySync] = useState(1)
+  const [taskList, dispatch] = useReducer(reducer, [])
   const overrideDefaultInput = useContext(InputContext)
-  const { save, command } = useContext(TasksDispatchContext)
-  const taskList = useContext(TasksContext)
+  const { save, command } = useTaskQuery(dispatch)
   let searchTitle
 
   //ReRender - Gefilterte tasks
@@ -171,7 +171,7 @@ function App() {
     <div>
       <CreateTask newTask={newTask} error={error} keyInput={keyInput} />
       <Search searchTask={searchTask} search={searchTitle} uniqueAssignees={uniqueAssignees} keyInput={keyInput} />
-      <Sync setLoading={setLoading} key={resetKeySync} />
+      <Sync dispatch={dispatch} setLoading={setLoading} key={resetKeySync} />
       <Board tasks={tasks} deleteTask={deleteTask} editTask={editTask} loading={loading} />
     </div>
   )

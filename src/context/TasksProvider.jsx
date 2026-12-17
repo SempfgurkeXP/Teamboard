@@ -1,18 +1,12 @@
-import { useCallback, useReducer } from "react"
-import { TasksContext, TasksDispatchContext } from "../context"
-import { reducer, useTaskQuery } from "../helpers"
+import { useCallback } from "react"
+import { useTaskQuery } from "../helpers"
 
 function TasksProvider({ children }) {
-  const [taskList, dispatch] = useReducer(reducer, [])
   const { save, load, command } = useTaskQuery(dispatch)
 
-  const actions = useCallback({ dispatch, save, load, command }, [])
+  const actions = useCallback({ save, load, command }, [])
 
-  return (
-    <TasksContext value={taskList}>
-      <TasksDispatchContext value={actions}>{children}</TasksDispatchContext>
-    </TasksContext>
-  )
+  return <TasksDispatchContext value={actions}>{children}</TasksDispatchContext>
 }
 
 export default TasksProvider
