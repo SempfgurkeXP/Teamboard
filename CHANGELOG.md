@@ -11,7 +11,7 @@
 
 ### Fixed
 
-- Clear command now only removes "task\_" keys from the localStorage
+- "clear"-command now only removes "task\_" keys from the localStorage
   - This also fixes the issue of the theme resetting after executing clear
 - Fixed favicon error from appearing in the console
 
